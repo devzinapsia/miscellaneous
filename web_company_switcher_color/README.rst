@@ -27,6 +27,8 @@ luminance of the background, for readable contrast on any color.
 .. image:: https://raw.githubusercontent.com/devzinapsia/miscellaneous/19.0/web_company_switcher_color/static/description/switcher_single.png
    :alt: Systray button painted with the color of the only selected company
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::

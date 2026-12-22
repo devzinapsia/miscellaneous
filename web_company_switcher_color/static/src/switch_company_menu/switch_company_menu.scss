@@ -3,7 +3,7 @@
 // The navbar entry has a transparent border: size the background from the
 // border box, otherwise the stripes gradient repeats under that border and
 // the last/first stripe shows up as a thin line on the opposite edge.
-.o_main_navbar .o_switch_company_menu .o_company_color_switcher {
+.o_main_navbar .o_switch_company_menu.o_company_color_switcher {
     background: var(--o-company-bg) border-box;
     color: var(--o-company-fg);
 
@@ -16,7 +16,7 @@
     }
 
     .oe_topbar_name,
-    .fa {
+    .oi {
         color: inherit;
     }
 
@@ -32,50 +32,26 @@
 // Dropdown rows: the checkbox column becomes a solid block of the company
 // color, full row height and fixed width, forming a continuous color column.
 // Also used by the mobile burger menu, which renders the same items.
-.o_switch_company_menu_items .o_switch_company_item .o_company_color_cell[role="menuitemcheckbox"] {
+.o_switch_company_menu_items .o_switch_company_item .o_company_color_cell {
     display: flex;
     flex: 0 0 40px;
     align-items: center;
     justify-content: center;
     width: 40px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
     align-self: stretch;
-    border-radius: 0;
     background-color: var(--o-company-bg);
 
-    > .btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-    }
-
-    // White box with a dark border, readable on any company color.
-    .fa {
-        width: 1.05em;
-        height: 1.05em;
-        padding: 0;
-        line-height: 1;
-        text-align: center;
-        border-radius: 2px;
-        background-color: $white;
+    // Box with a dark border, readable on any company color.
+    .form-check-input {
+        float: none;
+        margin: 0;
         box-shadow: 0 0 0 1px $gray-900;
-    }
 
-    .fa-square-o::before {
-        // The outline glyph would draw a second border inside the box.
-        content: none;
-    }
-
-    // Plain tick (keeping Odoo's primary color) instead of the filled square
-    // glyph, which looks like a small blob once drawn inside the white box.
-    .fa-check-square {
-        font-size: 0.9em;
-        width: 1.25em;
-        height: 1.25em;
-        line-height: 1.25em;
-
-        &::before {
-            content: "\f00c"; // fa-check
+        &:not(:checked) {
+            background-color: $white;
         }
     }
 }

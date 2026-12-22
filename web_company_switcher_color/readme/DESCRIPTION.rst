@@ -16,3 +16,5 @@ obvious at a glance:
 
 Text color is chosen automatically (black or white) from the WCAG relative
 luminance of the background, for readable contrast on any color.
+
+This version of the module is for Odoo 20.0.

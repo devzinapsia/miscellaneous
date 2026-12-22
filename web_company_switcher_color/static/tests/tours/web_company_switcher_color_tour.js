@@ -5,7 +5,7 @@ registry.category("web_tour.tours").add("web_company_switcher_color_tour", {
     steps: () => [
         {
             content: "The systray button is painted with the company color",
-            trigger: ".o_switch_company_menu .o_company_color_switcher:not(.o_company_color_multi)",
+            trigger: ".o_switch_company_menu.o_company_color_switcher:not(.o_company_color_multi)",
             run: "click",
         },
         {
@@ -15,7 +15,7 @@ registry.category("web_tour.tours").add("web_company_switcher_color_tour", {
         {
             content: "Select a second company",
             trigger:
-                ".o_switch_company_item:has(.fa-square-o) .o_company_color_cell[role=menuitemcheckbox]",
+                ".o_switch_company_item:has(input:not(:checked)) .o_company_color_cell input",
             run: "click",
         },
         {
@@ -26,7 +26,7 @@ registry.category("web_tour.tours").add("web_company_switcher_color_tour", {
         },
         {
             content: "The systray button is now striped",
-            trigger: ".o_switch_company_menu .o_company_color_switcher.o_company_color_multi",
+            trigger: ".o_switch_company_menu.o_company_color_switcher.o_company_color_multi",
         },
     ],
 });

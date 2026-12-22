@@ -4,27 +4,22 @@
     <t t-inherit="web.SwitchCompanyMenu" t-inherit-mode="extension">
         <xpath expr="//button[@data-hotkey='shift+u']" position="attributes">
             <attribute name="t-att-class">{
-                'o_company_color_switcher': companyColorStyle,
-                'o_company_color_multi': companyColorStyle and companyColorStyle.multiple,
+                'o_company_color_switcher': this.companyColorStyle,
+                'o_company_color_multi': this.companyColorStyle and this.companyColorStyle.multiple,
             }</attribute>
-            <attribute name="t-att-style">companyColorButtonStyle</attribute>
-            <attribute name="t-att-title">companyColorButtonTitle</attribute>
+            <attribute name="t-att-style">this.companyColorButtonStyle</attribute>
+            <attribute name="t-att-title">this.companyColorButtonTitle</attribute>
         </xpath>
     </t>
 
     <t t-inherit="web.SwitchCompanyItem" t-inherit-mode="extension">
-        <!-- Native classes are kept as-is for companies without a color;
-             the vertical border is dropped on colored cells so the colored
-             blocks of consecutive rows read as one continuous column. -->
-        <xpath expr="//div[@role='menuitemcheckbox']" position="attributes">
-            <attribute name="class" remove="border-end" separator=" "/>
-            <attribute name="t-att-class">{
-                'border-end': !companyColor,
-                'border-primary': isCompanySelected and !companyColor,
-                'disabled': !isCompanyAllowed,
-                'o_company_color_cell': companyColor,
-            }</attribute>
-            <attribute name="t-att-style">companyColorCellStyle</attribute>
+        <!-- The color comes from a variable set on the row, because the
+             checkbox component only accepts classes. -->
+        <xpath expr="//span[hasclass('o_switch_company_item')]" position="attributes">
+            <attribute name="t-att-style">this.companyColorCellStyle</attribute>
+        </xpath>
+        <xpath expr="//CheckBox" position="attributes">
+            <attribute name="className">this.companyColorCheckboxClass</attribute>
         </xpath>
     </t>
 

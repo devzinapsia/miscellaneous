@@ -38,6 +38,13 @@ patch(SwitchCompanyItem.prototype, {
         return colorIndexToHex(this.props.company.color);
     },
 
+    /** Native classes for companies without a color. */
+    get companyColorCheckboxClass() {
+        return this.companyColor
+            ? "o_company_color_cell"
+            : "ms-2 d-flex align-items-center bg-transparent";
+    },
+
     get companyColorCellStyle() {
         const color = this.companyColor;
         return color ? `--o-company-bg: ${color}` : undefined;

@@ -151,7 +151,7 @@ describe("company switcher rendering", () => {
         patchUserActiveCompanies([3]);
         await mountWithCleanup(SwitchCompanyMenu);
         expect(".o_company_color_switcher").toHaveCount(0);
-        expect(".o_switch_company_menu button").not.toHaveAttribute("style");
+        expect("button.o_switch_company_menu").not.toHaveAttribute("style");
     });
 
     test("dropdown rows show a color block whether selected or not", async () => {
@@ -159,26 +159,24 @@ describe("company switcher rendering", () => {
         await mountWithCleanup(SwitchCompanyMenu);
         await contains(".dropdown-toggle").click();
         expect(".o_company_color_cell").toHaveCount(3);
-        expect("[data-company-id='1'] .o_company_color_cell").toHaveAttribute(
+        expect("[data-company-id='1']").toHaveAttribute(
             "style",
-            "--o-company-bg: #e8bb1d"
+            /^--o-company-bg: #e8bb1d;?$/
         );
         expect("[data-company-id='4'] .o_company_color_cell").toHaveCount(1);
-        // No color: native cell, native border.
-        expect("[data-company-id='3'] [role=menuitemcheckbox]").not.toHaveClass(
-            "o_company_color_cell"
-        );
-        expect("[data-company-id='3'] [role=menuitemcheckbox]").toHaveClass("border-end");
-        expect("[data-company-id='2'] [role=menuitemcheckbox]").not.toHaveClass("border-end");
+        // No color: native checkbox.
+        expect("[data-company-id='3'] .o-checkbox").not.toHaveClass("o_company_color_cell");
+        expect("[data-company-id='3'] .o-checkbox").toHaveClass("bg-transparent");
+        expect("[data-company-id='3']").not.toHaveAttribute("style");
     });
 
     test("mobile burger menu rows get the same color blocks", async () => {
         patchUserActiveCompanies([2]);
         await mountWithCleanup(MobileSwitchCompanyMenu);
         expect(".o_burger_menu_companies .o_company_color_cell").toHaveCount(3);
-        expect("[data-company-id='2'] .o_company_color_cell").toHaveAttribute(
+        expect("[data-company-id='2']").toHaveAttribute(
             "style",
-            "--o-company-bg: #ee2d2d"
+            /^--o-company-bg: #ee2d2d;?$/
         );
     });
 });
