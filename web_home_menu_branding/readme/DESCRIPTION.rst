@@ -22,3 +22,5 @@ Tamaños según el ancho de pantalla:
 * De 1200 a 1599 px: logos de hasta 128 px de alto (los logos apaisados se
   achican si no entran en el espacio lateral).
 * Menos de 1200 px (tablet y celular): sin paneles; solo se ve el pie.
+
+This version of the module is for Odoo 20.0.

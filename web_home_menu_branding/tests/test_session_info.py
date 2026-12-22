@@ -1,9 +1,8 @@
-import base64
-
 from odoo.tests import HttpCase, tagged
+from odoo.tools import BinaryBytes
 
 # 1x1 transparent PNG
-PIXEL_PNG = base64.b64encode(
+PIXEL_PNG = BinaryBytes(
     bytes.fromhex(
         "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
         "1f15c4890000000d49444154789c6360000002000154a24f5d00000000"

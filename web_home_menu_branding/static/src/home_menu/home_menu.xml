@@ -3,7 +3,7 @@
 
     <t t-inherit="web_enterprise.HomeMenu" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('o_home_menu')]/div[hasclass('container')]" position="before">
-            <t t-set="brandingData" t-value="homeBranding"/>
+            <t t-set="brandingData" t-value="this.homeBranding"/>
             <aside class="o_home_branding_panel o_home_branding_panel_left" aria-hidden="true">
                 <div class="o_home_branding_box">
                     <div class="o_home_branding_chip">
@@ -18,14 +18,14 @@
                     <div t-if="brandingData.companyLogoUrl" class="o_home_branding_chip">
                         <img class="o_home_branding_logo" t-att-src="brandingData.companyLogoUrl" t-att-alt="brandingData.companyName"/>
                     </div>
-                    <div t-else="" class="o_home_branding_name" t-esc="brandingData.companyName"/>
+                    <div t-else="" class="o_home_branding_name" t-out="brandingData.companyName"/>
                 </div>
             </aside>
         </xpath>
         <xpath expr="//div[hasclass('o_home_menu')]/div[hasclass('container')]" position="inside">
             <footer class="o_home_branding_footer text-center">
                 If you have any question or problem, send an email to
-                <a t-attf-href="mailto:{{ brandingData.supportEmail }}" t-esc="brandingData.supportEmail"/>
+                <a t-attf-href="mailto:{{ brandingData.supportEmail }}" t-out="brandingData.supportEmail"/>
             </footer>
         </xpath>
     </t>

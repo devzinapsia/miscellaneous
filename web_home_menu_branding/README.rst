@@ -27,6 +27,8 @@ Tamaños según el ancho de pantalla:
   achican si no entran en el espacio lateral).
 * Menos de 1200 px (tablet y celular): sin paneles; solo se ve el pie.
 
+This version of the module is for Odoo 20.0.
+
 Configuración
 =============
 
