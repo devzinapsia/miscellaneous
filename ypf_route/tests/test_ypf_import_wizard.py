@@ -1,10 +1,10 @@
-import base64
 import io
 
 import pandas as pd
 
 from odoo.exceptions import UserError
 from odoo.tests import Form, TransactionCase, tagged
+from odoo.tools import BinaryBytes
 
 
 @tagged('post_install', '-at_install')
@@ -85,7 +85,7 @@ class TestYpfImportWizard(TransactionCase):
         df = pd.DataFrame(rows)
         buf = io.BytesIO()
         df.to_excel(buf, index=False, engine='openpyxl')
-        return base64.b64encode(buf.getvalue())
+        return BinaryBytes(buf.getvalue())
 
     def _create_wizard(self, rows, **kwargs):
         vals = {

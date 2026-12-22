@@ -1,5 +1,4 @@
 import io
-import base64
 import pandas as pd
 from odoo import models, fields, api
 from odoo.exceptions import UserError
@@ -133,8 +132,7 @@ class YpfImportWizard(models.TransientModel):
         ctx.pop('default_move_type', None)
 
         try:
-            decoded_data = base64.b64decode(self.excel_file)
-            df = pd.read_excel(io.BytesIO(decoded_data), engine='openpyxl')
+            df = pd.read_excel(io.BytesIO(self.excel_file.content), engine='openpyxl')
             df.columns = df.columns.str.strip()
             df = df.dropna(how='all').reset_index(drop=True)
         except Exception as e:
@@ -218,7 +216,7 @@ class YpfImportWizard(models.TransientModel):
         # 3. Adjuntar el Excel original a la factura
         self.env['ir.attachment'].create({
             'name': self.file_name if self.file_name and self.file_name.strip() else 'YPF_Ruta.xlsx',
-            'datas': self.excel_file,
+            'raw': self.excel_file,
             'res_model': 'account.move',
             'res_id': move.id,
             'type': 'binary',

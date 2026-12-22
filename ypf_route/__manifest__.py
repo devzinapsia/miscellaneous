@@ -1,6 +1,6 @@
 {
     "name": "YPF Ruta - Importación de Facturas",
-    "version": "19.0.1.0.4",
+    "version": "20.0.1.0.4",
     "category": "Accounting",
     "summary": "Importación automática de planillas YPF Ruta",
     "author": "Zinapsia",
@@ -11,7 +11,7 @@
         "analytic",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizard/ypf_import_wizard_view.xml",
         "wizard/ypf_menu.xml",
     ],

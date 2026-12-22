@@ -3,7 +3,7 @@
     <t t-name="ypf_route.AccountMoveListView.Buttons" t-inherit="account.AccountMoveListView.Buttons" t-inherit-mode="extension">
         <xpath expr="." position="inside">
             <button
-                t-if="showYpfButton"
+                t-if="this.showYpfButton"
                 type="button"
                 class="btn btn-secondary o_button_ypf_import"
                 t-on-click="() => this.onClickNuevaFacturaYPF()">
