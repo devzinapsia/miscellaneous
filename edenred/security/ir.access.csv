@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_edenred_import_wizard,edenred.import.wizard,edenred.import.wizard,account.group_account_invoice,crud,

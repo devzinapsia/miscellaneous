@@ -33,3 +33,5 @@ For each row, the wizard:
   totals declared in the wizard (see "Fixed-amount tax totals" below).
 
 The original Excel and PDF files are attached to the created vendor bill.
+
+This version of the module is for Odoo 20.0.

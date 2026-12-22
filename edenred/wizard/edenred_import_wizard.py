@@ -1,4 +1,3 @@
-import base64
 import io
 import re
 from datetime import datetime
@@ -173,8 +172,7 @@ class EdenredImportWizard(models.TransientModel):
 
     def _read_excel_dataframe(self):
         try:
-            decoded = base64.b64decode(self.excel_file)
-            df = pd.read_excel(io.BytesIO(decoded), engine='openpyxl')
+            df = pd.read_excel(io.BytesIO(self.excel_file.content), engine='openpyxl')
         except Exception as e:
             raise UserError(_('Error reading the Excel file: %s', str(e)))
 
@@ -382,7 +380,7 @@ class EdenredImportWizard(models.TransientModel):
                 'company_id': self.company_id.id,
                 'account_move_line_id': line.id,
                 'description': extra['service_description'],
-                'date': extra['row_datetime'].date(),
+                'date_from': extra['row_datetime'].date(),
                 'notes': extra['notes'],
                 'odometer_id': odometer.id if odometer else False,
             })
@@ -487,14 +485,14 @@ class EdenredImportWizard(models.TransientModel):
         self.env['ir.attachment'].create([
             {
                 'name': self.excel_filename or 'Edenred.xlsx',
-                'datas': self.excel_file,
+                'raw': self.excel_file,
                 'res_model': 'account.move',
                 'res_id': move.id,
                 'type': 'binary',
             },
             {
                 'name': self.pdf_filename or 'Edenred.pdf',
-                'datas': self.pdf_file,
+                'raw': self.pdf_file,
                 'res_model': 'account.move',
                 'res_id': move.id,
                 'type': 'binary',

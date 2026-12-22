@@ -1,4 +1,3 @@
-import base64
 import io
 from datetime import date, time
 from unittest import mock
@@ -7,6 +6,7 @@ import pandas as pd
 
 from odoo.exceptions import UserError
 from odoo.tests import Form, TransactionCase, tagged
+from odoo.tools import BinaryBytes
 
 
 @tagged('post_install', '-at_install')
@@ -180,7 +180,7 @@ class TestEdenredImportWizard(TransactionCase):
         df = pd.DataFrame(columns)
         buf = io.BytesIO()
         df.to_excel(buf, index=False, engine='openpyxl')
-        return base64.b64encode(buf.getvalue())
+        return BinaryBytes(buf.getvalue())
 
     def _create_wizard(self, rows, **kwargs):
         vals = {
@@ -188,7 +188,7 @@ class TestEdenredImportWizard(TransactionCase):
             'journal_id': self.journal.id,
             'excel_file': self._build_excel(rows),
             'excel_filename': 'edenred.xlsx',
-            'pdf_file': base64.b64encode(b'%PDF-1.4 test invoice'),
+            'pdf_file': BinaryBytes(b'%PDF-1.4 test invoice'),
             'pdf_filename': 'edenred.pdf',
             'subtotal': sum(r['Neto'] for r in rows),
             'itc_total': 0.0,
@@ -333,7 +333,7 @@ class TestEdenredImportWizard(TransactionCase):
         buf = io.BytesIO()
         df.to_excel(buf, index=False, engine='openpyxl')
         wizard = self._create_wizard([self._row()])
-        wizard.excel_file = base64.b64encode(buf.getvalue())
+        wizard.excel_file = BinaryBytes(buf.getvalue())
         with self.assertRaises(UserError):
             wizard.action_confirm()
 
@@ -590,7 +590,7 @@ class TestEdenredImportWizard(TransactionCase):
         self.assertEqual(len(service), 1)
         self.assertEqual(service.vehicle_id, self.vehicle1)
         self.assertEqual(service.description, 'DIESEL SUPER 35.50 L')
-        self.assertEqual(service.date, date(2026, 8, 5))
+        self.assertEqual(service.date_from, date(2026, 8, 5))
         self.assertEqual(service.notes, line.name)
 
         odometer = self.env['fleet.vehicle.odometer'].search([

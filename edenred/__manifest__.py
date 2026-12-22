@@ -1,6 +1,6 @@
 {
     "name": "Edenred - Fuel Invoice Import",
-    "version": "19.0.1.0.6",
+    "version": "20.0.1.0.6",
     "category": "Accounting",
     "summary": "Import Edenred fuel consumption spreadsheets into a vendor bill",
     "author": "Zinapsia",
@@ -13,7 +13,7 @@
         "account_fleet",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizard/edenred_import_wizard_views.xml",
         "wizard/edenred_menu.xml",
     ],
