@@ -1,10 +1,10 @@
-import base64
 import io
 from datetime import date, time
 
 import pandas as pd
 
 from odoo.tests import TransactionCase, tagged
+from odoo.tools import BinaryBytes
 
 
 @tagged('post_install', '-at_install')
@@ -118,7 +118,7 @@ class TestEdenredL10nAr(TransactionCase):
         df = pd.DataFrame(columns)
         buf = io.BytesIO()
         df.to_excel(buf, index=False, engine='openpyxl')
-        return base64.b64encode(buf.getvalue())
+        return BinaryBytes(buf.getvalue())
 
     def _create_wizard(self, rows, **kwargs):
         vals = {
@@ -126,7 +126,7 @@ class TestEdenredL10nAr(TransactionCase):
             'journal_id': self.journal.id,
             'excel_file': self._build_excel(rows),
             'excel_filename': 'edenred.xlsx',
-            'pdf_file': base64.b64encode(b'%PDF-1.4 test invoice'),
+            'pdf_file': BinaryBytes(b'%PDF-1.4 test invoice'),
             'pdf_filename': 'edenred.pdf',
             'subtotal': sum(r['Neto'] for r in rows),
             'itc_total': 0.0,
