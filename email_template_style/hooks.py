@@ -17,13 +17,13 @@ def snapshot_odoo_defaults(env):
     icp = env["ir.config_parameter"].sudo()
     for slug, xmlid in TEMPLATE_XMLIDS.items():
         subject_key = odoo_subject_param(slug)
-        if icp.get_param(subject_key) is not False:
+        if icp.get_str(subject_key, None) is not None:
             continue
         template = env.ref(xmlid, raise_if_not_found=False)
         if not template:
             continue
-        icp.set_param(subject_key, template.subject or "")
-        icp.set_param(odoo_body_param(slug), template.body_html or "")
+        icp.set_str(subject_key, template.subject or "")
+        icp.set_str(odoo_body_param(slug), template.body_html or "")
 
 
 def post_init_hook(env):

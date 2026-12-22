@@ -48,6 +48,6 @@ class ResConfigSettings(models.TransientModel):
                 subject = style_content[slug]["subject"]
                 body_html = style_content[slug]["body_html"]
             else:
-                subject = icp.get_param(odoo_subject_param(slug)) or template.subject
-                body_html = icp.get_param(odoo_body_param(slug)) or template.body_html
+                subject = icp.get_str(odoo_subject_param(slug)) or template.subject
+                body_html = icp.get_str(odoo_body_param(slug)) or template.body_html
             template.write({"subject": subject, "body_html": body_html})

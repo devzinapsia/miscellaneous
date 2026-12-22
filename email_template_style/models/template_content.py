@@ -194,28 +194,28 @@ FORMAL_CONTENT = {
             <t t-if="is_quotation">
                 Le enviamos la cotización 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="object.name or ''"></t>
+                    <t t-out="object.name or ''"></t>
                 </span>
                 <t t-if="object.origin">
-                    (con referencia: <t t-esc="object.origin or ''"></t>)
+                    (con referencia: <t t-out="object.origin or ''"></t>)
                 </t>
                 por un total de 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="format_amount(object.amount_total, object.currency_id) or ''"></t>
+                    <t t-out="format_amount(object.amount_total, object.currency_id) or ''"></t>
                 </span>.
             </t>
 
             <t t-else="">
                 Registramos su orden 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="object.name or ''"></t>
+                    <t t-out="object.name or ''"></t>
                 </span>
                 <t t-if="object.origin">
-                    (con referencia: <t t-esc="object.origin or ''"></t>)
+                    (con referencia: <t t-out="object.origin or ''"></t>)
                 </t>
                 por un total de 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="format_amount(object.amount_total, object.currency_id) or ''"></t>
+                    <t t-out="format_amount(object.amount_total, object.currency_id) or ''"></t>
                 </span>.
             </t>
         </t>
@@ -971,7 +971,7 @@ FORMAL_CONTENT = {
                                 Aceptar invitación
                             </a>
                         </div>
-                        <b>Este enlace será válido durante <t t-out="int(int(object.env['ir.config_parameter'].sudo().get_param('auth_signup.signup.validity.hours',144))/24)"></t> días</b> <br/>
+                        <b>Este enlace será válido durante <t t-out="int(int(object.env['ir.config_parameter'].sudo().get_int('auth_signup.signup.validity.hours', 144))/24)"></t> días</b> <br/>
                         <t t-set="website_url" t-value="object.get_base_url()"></t>
                         Su dominio de Odoo es: <b><a t-att-href='website_url' t-out="website_url or ''">http://suempresa.odoo.com</a></b><br />
                         Su email de acceso es: <b><a t-attf-href="/web/login?login={{ object.email }}" target="_blank" t-out="object.email or ''">nombre@ejemplo.com</a></b><br /><br />
@@ -1400,28 +1400,28 @@ INFORMAL_CONTENT = {
             <t t-if="is_quotation">
                 Te enviamos la cotización 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="object.name or ''"></t>
+                    <t t-out="object.name or ''"></t>
                 </span>
                 <t t-if="object.origin">
-                    (con referencia: <t t-esc="object.origin or ''"></t>)
+                    (con referencia: <t t-out="object.origin or ''"></t>)
                 </t>
                 por un importe total de 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="format_amount(object.amount_total, object.currency_id) or ''"></t>
+                    <t t-out="format_amount(object.amount_total, object.currency_id) or ''"></t>
                 </span>.
             </t>
 
             <t t-else="">
                 Registramos tu orden 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="object.name or ''"></t>
+                    <t t-out="object.name or ''"></t>
                 </span>
                 <t t-if="object.origin">
-                    (con referencia: <t t-esc="object.origin or ''"></t>)
+                    (con referencia: <t t-out="object.origin or ''"></t>)
                 </t>
                 por un importe total de 
                 <span t-att-style="'font-weight: bold;'">
-                    <t t-esc="format_amount(object.amount_total, object.currency_id) or ''"></t>
+                    <t t-out="format_amount(object.amount_total, object.currency_id) or ''"></t>
                 </span>.
             </t>
         </t>
@@ -2180,7 +2180,7 @@ INFORMAL_CONTENT = {
                                 Aceptar invitación
                             </a>
                         </div>
-                        <b>Este enlace es válido durante <t t-out="int(int(object.env['ir.config_parameter'].sudo().get_param('auth_signup.signup.validity.hours',144))/24)"></t> días</b> <br/>
+                        <b>Este enlace es válido durante <t t-out="int(int(object.env['ir.config_parameter'].sudo().get_int('auth_signup.signup.validity.hours', 144))/24)"></t> días</b> <br/>
                         <t t-set="website_url" t-value="object.get_base_url()"></t>
                         Tu dominio de Odoo es: <b><a t-att-href='website_url' t-out="website_url or ''">http://suempresa.odoo.com</a></b><br />
                         Tu email de acceso es: <b><a t-attf-href="/web/login?login={{ object.email }}" target="_blank" t-out="object.email or ''">nombre@ejemplo.com</a></b><br /><br />
