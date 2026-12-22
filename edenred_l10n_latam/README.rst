@@ -7,6 +7,8 @@ Glue module: when ``l10n_latam_invoice_document`` is installed alongside
 ``document_number`` fields to the Edenred import wizard, and passes them
 through to the vendor bill created on confirmation.
 
+This version of the module is for Odoo 20.0.
+
 **Table of contents**
 
 .. contents::

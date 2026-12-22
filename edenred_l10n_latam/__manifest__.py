@@ -1,6 +1,6 @@
 {
     "name": "Edenred - LATAM Document Type",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "summary": "Add LATAM document type/number fields to the Edenred import wizard",
     "author": "Zinapsia",
